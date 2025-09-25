@@ -217,16 +217,16 @@ class NotifyMattermost(NotifyBase):
             "icon_emoji": None,
         }
 
-        # Set icon emoji if provided (takes priority over image_url)
+        # Set icon emoji if provided
         if self.icon_emoji:
             payload["icon_emoji"] = self.icon_emoji
-        else:
-            # Only set icon_url if no emoji is specified
-            image_url = (
-                None if not self.include_image else self.image_url(notify_type)
-            )
-            if image_url:
-                payload["icon_url"] = image_url
+
+        # Set icon_url if image is enabled
+        image_url = (
+            None if not self.include_image else self.image_url(notify_type)
+        )
+        if image_url:
+            payload["icon_url"] = image_url
 
         # Set our user
         payload["username"] = self.user if self.user else self.app_id
